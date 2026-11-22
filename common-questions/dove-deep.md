@@ -1,35 +1,47 @@
 # Tell Me About a Time You Dove Deep into a Problem
 
 **Leadership Principle:** Dive Deep  
-**Use:** [Restoring Consistent SSM Access](../core-stories/ssm-node-access-standardization.md)
+**Use:** [Overhauling EKS with a Hardened Universal Platform Construct](../core-stories/hardened-eks-platform-overhaul.md)
 
 ## Draft answer
 
-> SSM access to EKS nodes worked in some environments but failed in others, which was a serious operational and audit risk. Looking at one environment at a time was not revealing the cause, so I created a truth table that compared every condition required for access across environments. That made the pattern visible: private hosted zone entries for the `dkr.ecr` endpoints and their VPC associations were inconsistent because the setup had been done manually. I wrote a script to restore the correct configuration immediately and a QA script to regression-test it. Then I put the hosted-zone configuration into infrastructure as code, so future environments would not depend on a manual step. The result was consistent SSM node access across all environments and the required control for a successful FedRAMP audit.
+> I was tasked with building a hardened, universal EKS construct with platform support, but the build and workload environments had different needs and existing functionality that could not be lost. Rather than copy the current implementation, I recreated and improved the system at home. That let me work through the self-bootstrap sequence and understand which capabilities belonged in a shared hardened baseline versus an environment-specific layer.
+>
+> I used that analysis to deploy the hardened base into the build account, universalize the existing platform chart for operational visibility, and tailor it for Pod Identity. I then added GitHub integration for self-hosted runners through a build-specific wrapper and built a Kargo image and chart promotion pipeline on that cluster. Finally, I created a workload-specific wrapper around the same baseline and migrated the workload clusters.
+>
+> The result was one hardened EKS foundation rather than divergent environment implementations. The deep work was separating shared platform behavior from build and workload concerns, then validating that the wrappers preserved required functionality while adding new capabilities.
 
 ## Skim notes
 
-- Inconsistent SSM access.
-- Compare all environments.
-- Find DNS drift.
-- Script and regression.
-- Codify through IaC.
-- Restore audit control.
+- Recreate system locally.
+- Map bootstrap sequence.
+- Separate base, wrappers.
+- Universalize platform chart.
+- Tailor Pod Identity.
+- Add GitHub runners.
+- Build Kargo promotion.
+- Migrate workload clusters.
 
 ## What to emphasize
 
-- The comparison method was the turning point; it turned a confusing inconsistency into testable differences.
-- Separate the immediate recovery from the durable prevention.
-- Explain the business risk in plain language before the technical detail.
+- Explain why you recreated the system rather than copying the existing implementation.
+- Show the design boundary between the shared baseline and environment-specific wrappers.
+- Connect the deep technical analysis to a simpler, repeatable platform design.
 
 ## Details to confirm
 
-- The environments and conditions represented in the truth table.
-- Why the endpoint DNS and VPC associations affected the SSM workflow.
-- How you validated access after the script and again after the IaC rollout.
+- Bootstrap dependencies.
+- Base-wrapper boundary.
+- Platform-chart capabilities.
+- Pod Identity changes.
+- GitHub runner architecture.
+- Kargo promotion flow.
+- Migration validation.
 
 ## Likely follow-ups
 
-- Why did you start with a script rather than IaC?
-- How did you prove that the configuration difference was causal?
-- What would you investigate first if the issue recurred?
+- Why recreate locally?
+- Why universal construct?
+- Why separate wrappers?
+- How preserve workloads?
+- How validate migrations?

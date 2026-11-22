@@ -6,20 +6,18 @@
 >
 > Beyond operating the platform, I look for systems that need to be made better. I have independently overhauled multiple parts of the environment and simplified processes along the way, because I care about making the platform easier to operate and easier for developers to use.
 >
-> I pair that practical work with deliberate learning. I am on the AWS Golden Jacket path, have a 4.0 GPA in my master’s program, hold a patent from my undergraduate research, and am working toward becoming a Kubestronaut. I am hungry for hyperscale projects where I can keep building deep technical expertise and have meaningful customer impact.
+> I pair that practical work with deliberate learning. I am on the AWS Golden Jacket path, have a 4.0 GPA in my master’s program, hold a patent from my undergraduate research, multiple research publications, and am working toward becoming a Kubestronaut. I am hungry for hyperscale projects where I can keep building deep technical expertise and have meaningful customer impact.
 
 ## Skim notes
 
-- High-impact technical contributor.
-- Primary EKS on-call.
-- All environments covered.
+- High-impact technical contributor at Booz Allen as a Site Reliability Engineer for a national website with 10s millinos of users.
+- Primary for EKS on-call in all environments.
 - Hundreds-node, thousands-pod EKS.
-- Own infrastructure CI/CD.
-- Overhaul platform systems.
-- Simplify developer workflows.
-- AWS Golden Jacket.
+- Own CI/CD for images and infra.
+- Not just ktlo, but self overhauled multiple platform systems to increase security/simplicity for other developers.
 - 4.0 master’s GPA.
 - Undergraduate patent holder.
+- AWS Golden Jacket.
 - Aspiring Kubestronaut.
 - Hungry for hyperscale.
 

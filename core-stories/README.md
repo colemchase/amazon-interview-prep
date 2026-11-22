@@ -16,3 +16,4 @@ Each file is one real experience prepared for behavioral interviews. The Leaders
 | [Pioneering an HGN-based impaired-driving detection prototype](hgn-impaired-driving-detection.md) | Think Big; Learn and Be Curious; Ownership; Deliver Results |
 | [Mentoring interns and new grads through a cloud-native learning path](cloud-native-mentorship-learning-path.md) | Hire and Develop the Best; Strive to be Earth’s Best Employer; Learn and Be Curious |
 | [Using feedback to turn stalled improvements into progress](incremental-improvement-through-feedback.md) | Bias for Action; Earn Trust; Deliver Results |
+| [Overhauling EKS with a hardened universal platform construct](hardened-eks-platform-overhaul.md) | Invent and Simplify; Ownership; Insist on the Highest Standards; Deliver Results |
