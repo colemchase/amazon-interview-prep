@@ -1,12 +1,13 @@
 from dataclasses import dataclass
+from math import ceil
 
 @dataclass
 class LineItem:
     product_id: str
     price: int
     currency: str
-    discount: int
     quantity: int
+    discount: int = 0
 
 
 @dataclass
@@ -14,26 +15,8 @@ class Cart:
     items: list[LineItem]
 
 
-    def get_price(self, discount=True):
+    def get_price(self):
         res = 0
-
         for item in self.items:
-            curr = item.price * item.quantity 
-            curr *= (100 - item.discount) // 100  if discount else 1
-            res += curr
+            res += ceil((100 - item.discount) * (item.price * item.quantity) / 100)
         return res
-
-
-
-
-
-    
-    
-
-
-
-
-
-
-
-
