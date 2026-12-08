@@ -63,10 +63,9 @@ class Library:
             Edge Case:
             1. Book doesnt exists in library, return False
             """
-            for i, b in enumerate(self.books):
-                if b.barcode == book.barcode:
-                    self.books.pop(i)
-                    return True
+            if book.barcode in self.books:
+                del self.books[book.barcode]
+                return True
             
             return False
 
@@ -144,6 +143,23 @@ class Library:
         """
         if book.barcode in self.books:
             if not self.books[book.barcode].reserved:
-                self.books[book.barcode] = True
-                return self.books[book.barcode]
+                self.books[book.barcode].reserved = True
+                return True
+        return False
+
+    def returnBook(self, book: Book):
+        """
+        Core Logic 
+        1. Check book is exists and is reserved
+        2. Mark book as unreserved
+        3. Return True
+
+        EC
+        1. barcode does not match any books, return False
+        2. book already not reserved
+        """
+        if book.barcode in self.books:
+            if self.books[book.barcode].reserved:
+                self.books[book.barcode].reserved = False
+                return True
         return False
