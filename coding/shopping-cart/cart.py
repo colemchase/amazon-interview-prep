@@ -14,7 +14,6 @@ class LineItem:
 class Cart:
     items: list[LineItem]
 
-
     def get_price(self):
         res = 0
         for item in self.items:
